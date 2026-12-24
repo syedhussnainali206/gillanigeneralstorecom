@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gillani General Store | Sultanpur, Havelian, Abbottabad</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            cream: '#faf8f3',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #faf8f3;
+      color: #1f2937;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+    }
+    .hero-gradient {
+      background: linear-gradient(105deg, rgba(6, 78, 59, 0.92) 0%, rgba(6, 95, 70, 0.78) 55%, rgba(6, 78, 59, 0.45) 100%);
+    }
+    .toast-enter {
+      animation: slideUp 0.28s ease-out forwards;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- Top Info Strip -->
+  <div class="bg-brand-900 text-emerald-50 text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-location-dot text-gold-400"></i>
+        <span>Zain ul Abidin Road, Sultanpur, Havelian, Abbottabad</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="hidden sm:inline-flex items-center gap-1.5">
+          <i class="fa-regular fa-clock text-gold-400"></i> Daily: 8:00 AM – 10:00 PM
+        </span>
+        <a href="tel:03329341938" class="hover:text-gold-400 transition font-medium">
+          <i class="fa-solid fa-phone mr-1"></i>0332-9341938
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-emerald-900/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-800 text-gold-400 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <i class="fa-solid fa-basket-shopping text-lg"></i>
+          </div>
+          <div>
+            <h1 class="font-display font-bold text-lg sm:text-xl text-brand-900 leading-tight">Gillani General Store</h1>
+            <p class="text-[11px] uppercase tracking-wider text-emerald-700 font-semibold">Sultanpur • Havelian</p>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-700">
+          <a href="#home" class="hover:text-brand-700 transition">Home</a>
+          <a href="#products" class="hover:text-brand-700 transition">Products</a>
+          <a href="#order" class="hover:text-brand-700 transition">Order Now</a>
+          <a href="#payments" class="hover:text-brand-700 transition">Payments</a>
+          <a href="#gallery" class="hover:text-brand-700 transition">Gallery</a>
+          <a href="#contact" class="hover:text-brand-700 transition">Contact & Map</a>
+        </nav>
+
+        <!-- Actions: Cart + Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="openCartBtn" type="button" class="relative inline-flex items-center gap-2 bg-brand-800 hover:bg-brand-900 text-white px-4 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition cursor-pointer">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-gold-500 text-brand-900 text-xs font-extrabold">0</span>
+          </button>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-brand-900 hover:bg-emerald-50 border border-emerald-900/10">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 py-3 shadow-lg">
+      <div class="flex flex-col space-y-1 text-sm font-medium text-gray-700">
+        <a href="#home" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-800">Home</a>
+        <a href="#products" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-800">Products Catalog</a>
+        <a href="#order" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-800">Order Placement</a>
+        <a href="#payments" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-800">Payment Methods</a>
+        <a href="#gallery" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-800">Store Gallery</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-800">Location & Owners</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="relative min-h-[540px] sm:min-h-[580px] flex items-center">
+      <!-- Background Image -->
+      <img
+        src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1800&q=80"
+        onerror="this.onerror=null;this.src='https://placehold.co/1600x900/064e3b/ffffff?text=Gillani+General+Store';"
+        alt="Fresh groceries and well-stocked shelves at Gillani General Store"
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 hero-gradient"></div>
+
+      <!-- Content -->
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+        <div class="max-w-2xl text-white">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm text-gold-400 text-xs sm:text-sm font-semibold mb-5">
+            <i class="fa-solid fa-star"></i> Trusted Neighborhood Grocery in Sultanpur
+          </span>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-5">
+            Freshness &amp; Trust at <span class="text-gold-400">Gillani General Store</span>
+          </h2>
+          <p class="text-emerald-50/95 text-base sm:text-lg leading-relaxed mb-8">
+            Your one-stop family store on <strong>Zain ul Abidin Road, Sultanpur, Havelian, Abbottabad</strong>. Quality staples, fresh dairy, daily essentials, and household items at honest prices—available for in-store pickup and local home delivery.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a href="#products" class="inline-flex items-center gap-2.5 bg-gold-500 hover:bg-gold-400 text-brand-900 font-bold px-6 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-bag-shopping"></i> Shop Now
+            </a>
+            <a href="https://maps.google.com/maps?udm&fvr=1&pvq=Cg0vZy8xMXRiMV90dzR2IhsKFWdpbGxhbmkgZ2VuZXJhbCBzdG9yZRACGAOJAdMqedQ5tsya&lqi=ChVnaWxsYW5pIGdlbmVyYWwgc3RvcmVImtnzn6i5gIAIWiMQABABEAIYABgBGAIiFWdpbGxhbmkgZ2VuZXJhbCBzdG9yZZIBDWdlbmVyYWxfc3RvcmU&vet=10CAAQoqAOahcKEwiYmbr21euYAxUAAAAAHQAAAAAQCA..i&cs=1&um=1&ie=UTF-8&fb=1&gl=pk&sa=X&ftid=0x38de35225836fd2f:0x9accb639d4792ad3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border border-white/30 font-semibold px-6 py-3.5 rounded-xl transition">
+              <i class="fa-solid fa-map-location-dot text-gold-400"></i> Get Directions
+            </a>
+          </div>
+
+          <!-- Quick Trust Highlights -->
+          <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-white/20 max-w-lg text-center sm:text-left">
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-gold-400">100%</p>
+              <p class="text-xs text-emerald-100">Quality Assured</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-gold-400">Free</p>
+              <p class="text-xs text-emerald-100">Delivery over Rs. 2,000</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-extrabold text-gold-400">4 Ways</p>
+              <p class="text-xs text-emerald-100">Easy Payments</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <section id="products" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-brand-700 font-bold text-xs uppercase tracking-widest">Daily Essentials in PKR</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 mt-2 mb-3">Our Product Catalog</h2>
+      <p class="text-gray-600 text-sm sm:text-base">
+        Browse fresh grocery items and household essentials with transparent, fair market prices. Add items to your cart to place an order effortlessly.
+      </p>
+    </div>
+
+    <!-- Search & Category Filter Bar -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+      <div id="categoryFilters" class="flex flex-wrap justify-center md:justify-start gap-2">
+        <!-- Populated by JS -->
+      </div>
+      <div class="relative w-full md:w-72">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+        <input
+          id="productSearch"
+          type="text"
+          placeholder="Search rice, oil, milk..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-600 text-sm shadow-sm"
+        />
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Order Placement Section -->
+  <section id="order" class="py-16 sm:py-20 bg-white border-y border-emerald-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-brand-700 font-bold text-xs uppercase tracking-widest">Fast Local Delivery &amp; Pickup</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 mt-2 mb-3">Place Your Order</h2>
+        <p class="text-gray-600 text-sm sm:text-base">
+          Review your cart below and fill in your delivery details. Orders can also be sent straight to our WhatsApp for instant confirmation.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Order Form -->
+        <div class="lg:col-span-7 bg-cream rounded-2xl p-6 sm:p-8 border border-emerald-900/10 shadow-sm">
+          <h3 class="text-lg font-bold text-brand-900 mb-5 flex items-center gap-2">
+            <i class="fa-solid fa-clipboard-list text-brand-700"></i> Customer &amp; Delivery Details
+          </h3>
+          <form id="orderForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Full Name *</label>
+                <input id="custName" type="text" required placeholder="e.g., Muhammad Ali" class="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 focus:ring-2 focus:ring-brand-600 focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Phone / WhatsApp *</label>
+                <input id="custPhone" type="tel" required placeholder="e.g., 0300-1234567" class="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 focus:ring-2 focus:ring-brand-600 focus:outline-none text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Delivery Option *</label>
+                <select id="deliveryOption" class="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 focus:ring-2 focus:ring-brand-600 focus:outline-none text-sm">
+                  <option value="Home Delivery">Home Delivery (Rs. 50 / Free over Rs. 2,000)</option>
+                  <option value="Store Pickup">Store Pickup (Free - Zain ul Abidin Rd)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Payment Method *</label>
+                <select id="paymentMethod" class="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 focus:ring-2 focus:ring-brand-600 focus:outline-none text-sm">
+                  <option value="Cash on Delivery (COD) / Pay at Counter">Cash on Delivery (COD) / Pay at Counter</option>
+                  <option value="JazzCash (Mobile Wallet)">JazzCash (Mobile Wallet)</option>
+                  <option value="Easypaisa (Mobile Wallet)">Easypaisa (Mobile Wallet)</option>
+                  <option value="Bank Transfer">Bank Transfer (Local Banks)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Delivery Address / Landmark *</label>
+              <input id="custAddress" type="text" required placeholder="House #, Street, Near Masjid / School, Sultanpur, Havelian" class="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 focus:ring-2 focus:ring-brand-600 focus:outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Order Notes (Optional)</label>
+              <textarea id="orderNotes" rows="2" placeholder="Any specific brand preference or delivery timing instructions..." class="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 focus:ring-2 focus:ring-brand-600 focus:outline-none text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-brand-800 hover:bg-brand-900 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition cursor-pointer">
+              <i class="fa-solid fa-check-circle text-gold-400"></i> Place Order &amp; Generate Receipt
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Live Order Summary -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-sm sticky top-24">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
+            <h3 class="text-lg font-bold text-brand-900">Your Cart Summary</h3>
+            <span id="summaryItemCount" class="text-xs font-bold bg-brand-50 text-brand-800 px-2.5 py-1 rounded-full">0 items</span>
+          </div>
+
+          <div id="orderSummaryItems" class="space-y-3 max-h-72 overflow-y-auto pr-1 mb-5">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="space-y-2.5 text-sm border-t border-gray-100 pt-4">
+            <div class="flex justify-between text-gray-600">
+              <span>Subtotal</span>
+              <span id="summarySubtotal" class="font-semibold text-gray-900">Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-gray-600">
+              <span>Delivery Fee</span>
+              <span id="summaryDelivery" class="font-semibold text-gray-900">Rs. 0</span>
+            </div>
+            <div id="freeDeliveryHint" class="text-xs text-emerald-700 bg-emerald-50 rounded-lg px-3 py-2 hidden">
+              Add items worth more to unlock <strong>FREE home delivery</strong> (over Rs. 2,000)!
+            </div>
+            <div class="flex justify-between text-base font-extrabold text-brand-900 pt-2 border-t border-dashed border-gray-200">
+              <span>Grand Total</span>
+              <span id="summaryTotal">Rs. 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Methods Section -->
+  <section id="payments" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-brand-700 font-bold text-xs uppercase tracking-widest">Safe &amp; Flexible Checkout</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 mt-2 mb-3">Accepted Payment Methods</h2>
+      <p class="text-gray-600 text-sm sm:text-base">
+        Choose the payment option that suits you best—pay in cash on delivery, at the store counter, or digitally via mobile wallets.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- COD -->
+      <div class="bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-money-bill-wave"></i>
+        </div>
+        <h3 class="font-bold text-gray-900 text-lg mb-1.5">Cash on Delivery</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">Pay cash safely at your doorstep upon receiving your order, or pay directly at our store counter.</p>
+      </div>
+
+      <!-- JazzCash -->
+      <div class="bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-red-100 text-red-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+        </div>
+        <h3 class="font-bold text-gray-900 text-lg mb-1.5">JazzCash</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">Instant mobile wallet transfer. Request our JazzCash number on WhatsApp after placing your order.</p>
+      </div>
+
+      <!-- Easypaisa -->
+      <div class="bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-green-100 text-green-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-wallet"></i>
+        </div>
+        <h3 class="font-bold text-gray-900 text-lg mb-1.5">Easypaisa</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">Quick and secure payments via Easypaisa app. Send a screenshot on WhatsApp for rapid dispatch.</p>
+      </div>
+
+      <!-- Bank Transfer -->
+      <div class="bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
+        <h3 class="font-bold text-gray-900 text-lg mb-1.5">Bank Transfer</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">Direct transfers supported from all major Pakistani banks (HBL, Meezan, UBL, Alfalah &amp; more).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Photo Gallery -->
+  <section id="gallery" class="py-16 sm:py-20 bg-white border-y border-emerald-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-brand-700 font-bold text-xs uppercase tracking-widest">Inside Our Store</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 mt-2 mb-3">Store Photo Gallery</h2>
+        <p class="text-gray-600 text-sm sm:text-base">
+          Take a glimpse of our well-organized shelves, fresh produce, pantry staples, and welcoming shopping atmosphere.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="group relative rounded-2xl overflow-hidden shadow-sm aspect-[4/3]">
+          <img src="image_4583c6.jpg" onerror="this.onerror=null;this.src='https://placehold.co/800x600/065f46/fff?text=Gillani+Store+Counter';" alt="Close-up at the Gillani General Store counter" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-5">
+            <p class="text-white font-semibold text-sm">Warm &amp; Friendly Counter Service</p>
+          </div>
+        </div>
+        <div class="group relative rounded-2xl overflow-hidden shadow-sm aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/065f46/fff?text=Organized+Shelves';" alt="Well-stocked grocery aisles" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-5">
+            <p class="text-white font-semibold text-sm">Clean &amp; Organized Grocery Aisles</p>
+          </div>
+        </div>
+        <div class="group relative rounded-2xl overflow-hidden shadow-sm aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/065f46/fff?text=Premium+Grains';" alt="Premium Basmati Rice and grains" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-5">
+            <p class="text-white font-semibold text-sm">Premium Rice, Flour &amp; Pulses</p>
+          </div>
+        </div>
+        <div class="group relative rounded-2xl overflow-hidden shadow-sm aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/065f46/fff?text=Fresh+Spices';" alt="Aromatic spices and seasonings" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-5">
+            <p class="text-white font-semibold text-sm">Fresh Spices &amp; Pantry Staples</p>
+          </div>
+        </div>
+        <div class="group relative rounded-2xl overflow-hidden shadow-sm aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/065f46/fff?text=Daily+Essentials';" alt="General store retail shelves" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-5">
+            <p class="text-white font-semibold text-sm">Beverages &amp; Household Care</p>
+          </div>
+        </div>
+        <div class="group relative rounded-2xl overflow-hidden shadow-sm aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x600/065f46/fff?text=Fresh+Produce';" alt="Fresh daily produce" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-5">
+            <p class="text-white font-semibold text-sm">Daily Fresh Market Picks</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Owners Contact & Exact Location Section -->
+  <section id="contact" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-brand-700 font-bold text-xs uppercase tracking-widest">We Are Here To Serve You</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 mt-2 mb-3">Owners &amp; Exact Location</h2>
+      <p class="text-gray-600 text-sm sm:text-base">
+        Call or message us directly on WhatsApp for quick orders, availability inquiries, or home delivery in Sultanpur &amp; Havelian.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <!-- Owners Cards -->
+      <div class="lg:col-span-6 space-y-5 flex flex-col justify-between">
+        <!-- Owner 1: Syed Bilal Hussain Shah -->
+        <div class="bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-brand-800/20 shadow-sm shrink-0 bg-brand-50">
+              <img
+                src="image_455795.jpg"
+                onerror="this.onerror=null;this.src='https://placehold.co/200x200/064e3b/fbbf24?text=SB';"
+                alt="Syed Bilal Hussain Shah - Owner of Gillani General Store"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Owner</span>
+              <h3 class="font-bold text-gray-900 text-lg">Syed Bilal Hussain Shah</h3>
+              <p class="text-sm text-gray-600 font-medium"><i class="fa-solid fa-phone text-brand-700 mr-1.5"></i>0332-9341938</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <a href="tel:03329341938" class="inline-flex items-center gap-2 bg-brand-50 hover:bg-brand-100 text-brand-800 font-semibold text-sm px-4 py-2.5 rounded-xl transition">
+              <i class="fa-solid fa-phone"></i> Call
+            </a>
+            <a href="https://wa.me/923329341938?text=Assalam-o-Alaikum%20Gillani%20General%20Store!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition">
+              <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Owner 2: Syed Nasir Hussain Shah -->
+        <div class="bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-brand-800/20 shadow-sm shrink-0 bg-brand-50">
+              <img
+                src="image_45b499.jpg"
+                onerror="this.onerror=null;this.src='https://placehold.co/200x200/064e3b/fbbf24?text=SN';"
+                alt="Syed Nasir Hussain Shah - Owner of Gillani General Store"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Owner</span>
+              <h3 class="font-bold text-gray-900 text-lg">Syed Nasir Hussain Shah</h3>
+              <p class="text-sm text-gray-600 font-medium"><i class="fa-solid fa-phone text-brand-700 mr-1.5"></i>0311-8857802</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <a href="tel:03118857802" class="inline-flex items-center gap-2 bg-brand-50 hover:bg-brand-100 text-brand-800 font-semibold text-sm px-4 py-2.5 rounded-xl transition">
+              <i class="fa-solid fa-phone"></i> Call
+            </a>
+            <a href="https://wa.me/923118857802?text=Assalam-o-Alaikum%20Gillani%20General%20Store!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition">
+              <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Store Hours & Address Box -->
+        <div class="bg-brand-900 text-white rounded-2xl p-6 shadow-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <p class="text-gold-400 text-xs uppercase font-bold tracking-wider mb-1"><i class="fa-solid fa-location-dot mr-1.5"></i> Exact Address</p>
+              <p class="text-sm text-emerald-50 leading-relaxed">Zain ul Abidin Road, Sultanpur, Havelian, Abbottabad, Pakistan</p>
+            </div>
+            <div>
+              <p class="text-gold-400 text-xs uppercase font-bold tracking-wider mb-1"><i class="fa-regular fa-clock mr-1.5"></i> Opening Hours</p>
+              <p class="text-sm text-emerald-50 leading-relaxed">Monday – Sunday<br />8:00 AM – 10:00 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Map & Directions Card -->
+      <div class="lg:col-span-6 bg-white rounded-2xl overflow-hidden border border-emerald-900/10 shadow-sm flex flex-col">
+        <div class="relative h-64 sm:h-72 bg-emerald-900 flex-1">
+          <iframe
+            title="Gillani General Store Location Map"
+            src="https://maps.google.com/maps?q=Gillani%20General%20Store%20Sultanpur%20Havelian%20Abbottabad&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+        <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
+          <div>
+            <h3 class="font-bold text-brand-900 text-base">Find Us on Google Maps</h3>
+            <p class="text-xs text-gray-500 mt-0.5">Verified store pin on Zain ul Abidin Road, Sultanpur.</p>
+          </div>
+          <a
+            href="https://maps.google.com/maps?udm&fvr=1&pvq=Cg0vZy8xMXRiMV90dzR2IhsKFWdpbGxhbmkgZ2VuZXJhbCBzdG9yZRACGAOJAdMqedQ5tsya&lqi=ChVnaWxsYW5pIGdlbmVyYWwgc3RvcmVImtnzn6i5gIAIWiMQABABEAIYABgBGAIiFWdpbGxhbmkgZ2VuZXJhbCBzdG9yZZIBDWdlbmVyYWxfc3RvcmU&vet=10CAAQoqAOahcKEwiYmbr21euYAxUAAAAAHQAAAAAQCA..i&cs=1&um=1&ie=UTF-8&fb=1&gl=pk&sa=X&ftid=0x38de35225836fd2f:0x9accb639d4792ad3"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-brand-800 hover:bg-brand-900 text-white font-bold text-sm px-5 py-3 rounded-xl shadow-sm transition whitespace-nowrap"
+          >
+            <i class="fa-solid fa-diamond-turn-right text-gold-400"></i> Open Exact Location
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-900 text-emerald-100 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <h4 class="font-display font-bold text-xl text-white">Gillani General Store</h4>
+        <p class="text-xs text-emerald-200/80 mt-1">Zain ul Abidin Road, Sultanpur, Havelian, Abbottabad, Pakistan</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-5 text-sm">
+        <a href="tel:03329341938" class="hover:text-gold-400 transition"><i class="fa-solid fa-phone mr-1.5"></i>0332-9341938</a>
+        <a href="tel:03118857802" class="hover:text-gold-400 transition"><i class="fa-solid fa-phone mr-1.5"></i>0311-8857802</a>
+        <a href="https://maps.google.com/maps?udm&fvr=1&pvq=Cg0vZy8xMXRiMV90dzR2IhsKFWdpbGxhbmkgZ2VuZXJhbCBzdG9yZRACGAOJAdMqedQ5tsya&lqi=ChVnaWxsYW5pIGdlbmVyYWwgc3RvcmVImtnzn6i5gIAIWiMQABABEAIYABgBGAIiFWdpbGxhbmkgZ2VuZXJhbCBzdG9yZZIBDWdlbmVyYWxfc3RvcmU&vet=10CAAQoqAOahcKEwiYmbr21euYAxUAAAAAHQAAAAAQCA..i&cs=1&um=1&ie=UTF-8&fb=1&gl=pk&sa=X&ftid=0x38de35225836fd2f:0x9accb639d4792ad3" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition"><i class="fa-solid fa-map-pin mr-1.5"></i>Google Maps</a>
+      </div>
+      <p class="text-xs text-emerald-200/70">&copy; <span id="yearNow"></span> Gillani General Store. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cartDrawerBackdrop" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-50 hidden transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-brand-900 text-white">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-cart-shopping text-gold-400"></i>
+        <h3 class="font-bold text-lg">Your Shopping Cart</h3>
+      </div>
+      <button id="closeCartBtn" type="button" class="p-2 rounded-lg hover:bg-white/10 transition cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <div id="drawerCartItems" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="p-5 border-t border-gray-100 bg-cream space-y-3">
+      <div class="flex justify-between text-sm text-gray-600">
+        <span>Subtotal</span>
+        <span id="drawerSubtotal" class="font-bold text-gray-900">Rs. 0</span>
+      </div>
+      <div class="flex justify-between text-sm text-gray-600">
+        <span>Est. Delivery</span>
+        <span id="drawerDelivery" class="font-bold text-gray-900">Rs. 0</span>
+      </div>
+      <div class="flex justify-between text-base font-extrabold text-brand-900 pt-2 border-t border-gray-200">
+        <span>Total</span>
+        <span id="drawerTotal">Rs. 0</span>
+      </div>
+      <a href="#order" id="proceedCheckoutBtn" class="block w-full text-center bg-brand-800 hover:bg-brand-900 text-white font-bold py-3.5 rounded-xl shadow transition">
+        Proceed to Order Form <i class="fa-solid fa-arrow-right ml-1.5"></i>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Order Confirmation Receipt Modal -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden toast-enter">
+      <div class="bg-brand-800 text-white p-6 text-center">
+        <div class="w-14 h-14 rounded-full bg-gold-500 text-brand-900 flex items-center justify-center mx-auto mb-3 text-2xl shadow">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 class="font-display text-2xl font-bold">Order Confirmed!</h3>
+        <p class="text-emerald-100 text-sm mt-1">Thank you for shopping with Gillani General Store</p>
+      </div>
+      <div id="receiptContent" class="p-6 space-y-3 text-sm text-gray-700 max-h-[55vh] overflow-y-auto">
+        <!-- Populated by JS -->
+      </div>
+      <div class="p-5 bg-gray-50 border-t border-gray-100 flex flex-col sm:flex-row gap-3">
+        <a id="sendWhatsAppOrderBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Send Order on WhatsApp
+        </a>
+        <button id="closeReceiptBtn" type="button" class="px-5 py-3 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold transition cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="bg-brand-900 text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium border border-gold-400/30 toast-enter">
+      <i class="fa-solid fa-circle-check text-gold-400"></i>
+      <span id="toastMessage">Item added to cart</span>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Product Catalog Data (PKR)
+    const PRODUCTS = [
+      { id: 1, name: "Basmati Rice (Super Kernel)", unit: "1 kg", price: 360, category: "Staples & Grains", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80" },
+      { id: 2, name: "Whole Wheat Flour (Chakki Atta)", unit: "10 kg Bag", price: 1150, category: "Staples & Grains", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" },
+      { id: 3, name: "Premium Cooking Oil", unit: "1 Litre Pouch", price: 540, category: "Staples & Grains", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80" },
+      { id: 4, name: "Refined White Sugar", unit: "1 kg Pack", price: 160, category: "Staples & Grains", img: "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=600&q=80" },
+      { id: 5, name: "Daal Chana (Split Chickpeas)", unit: "1 kg", price: 280, category: "Staples & Grains", img: "https://images.unsplash.com/photo-1585994192761-10186f34dc5e?auto=format&fit=crop&w=600&q=80" },
+      { id: 6, name: "Black Tea (Danedar)", unit: "450g Pack", price: 880, category: "Beverages", img: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=600&q=80" },
+      { id: 7, name: "Fresh Farm Eggs", unit: "1 Dozen (12 pcs)", price: 320, category: "Dairy & Breakfast", img: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80" },
+      { id: 8, name: "Full Cream Fresh Milk", unit: "1 Litre Pack", price: 290, category: "Dairy & Breakfast", img: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80" },
+      { id: 9, name: "Mineral Drinking Water", unit: "1.5 Litre Bottle", price: 100, category: "Beverages", img: "https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&w=600&q=80" },
+      { id: 10, name: "Mixed Spices / Garam Masala", unit: "200g Pack", price: 260, category: "Snacks & Spices", img: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80" },
+      { id: 11, name: "Dishwashing Liquid (Lemon)", unit: "500 ml Bottle", price: 300, category: "Household & Personal Care", img: "https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=600&q=80" },
+      { id: 12, name: "Laundry Detergent Powder", unit: "1 kg Pack", price: 480, category: "Household & Personal Care", img: "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=600&q=80" },
+      { id: 13, name: "Antibacterial Bath Soap", unit: "Pack of 3", price: 360, category: "Household & Personal Care", img: "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=600&q=80" },
+    ];
+
+    const CATEGORIES = ["All", "Staples & Grains", "Dairy & Breakfast", "Beverages", "Snacks & Spices", "Household & Personal Care"];
+    const DELIVERY_FEE = 50;
+    const FREE_DELIVERY_THRESHOLD = 2000;
+    const WHATSAPP_NUMBER = "923329341938";
+
+    let selectedCategory = "All";
+    let searchQuery = "";
+    let cart = {}; // { productId: quantity }
+
+    // Format PKR
+    const formatPKR = (amount) => `Rs. ${amount.toLocaleString("en-PK")}`;
+
+    // Show Toast
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastMessage").textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 2200);
+    }
+
+    // Render Category Buttons
+    function renderCategories() {
+      const container = document.getElementById("categoryFilters");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === selectedCategory;
+        return `
+          <button
+            type="button"
+            data-cat="${cat}"
+            class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              active
+                ? "bg-brand-800 text-white shadow-sm"
+                : "bg-white text-gray-700 border border-gray-200 hover:border-brand-600 hover:text-brand-800"
+            }"
+          >${cat}</button>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedCategory = btn.getAttribute("data-cat");
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    // Render Product Grid
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = selectedCategory === "All" || p.category === selectedCategory;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-gray-200">
+            <i class="fa-solid fa-box-open text-4xl text-gray-300 mb-3"></i>
+            <p class="text-gray-600 font-medium">No matching products found. Try another search term.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="bg-white rounded-2xl overflow-hidden border border-emerald-900/10 shadow-sm hover:shadow-lg transition flex flex-col group">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+            <img
+              src="${p.img}"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x450/065f46/fff?text=${encodeURIComponent(p.name)}';"
+              alt="${p.name}"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-brand-900 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-sm">
+              ${p.unit}
+            </span>
+          </div>
+          <div class="p-4 flex flex-col flex-1">
+            <p class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide mb-1">${p.category}</p>
+            <h3 class="font-bold text-gray-900 text-base leading-snug mb-3 flex-1">${p.name}</h3>
+            <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+              <span class="text-lg font-extrabold text-brand-900">${formatPKR(p.price)}</span>
+              <button
+                type="button"
+                onclick="addToCart(${p.id})"
+                class="inline-flex items-center gap-1.5 bg-brand-800 hover:bg-brand-900 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition cursor-pointer active:scale-95"
+              >
+                <i class="fa-solid fa-plus"></i> Add to Cart
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Cart Operations
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      const item = PRODUCTS.find(p => p.id === id);
+      updateCartUI();
+      showToast(`${item.name} added to cart`);
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCartUI();
+    }
+
+    function removeItem(id) {
+      delete cart[id];
+      updateCartUI();
+    }
+
+    function calculateTotals() {
+      const entries = Object.entries(cart).map(([id, qty]) => {
+        const product = PRODUCTS.find(p => p.id === Number(id));
+        return { ...product, qty, lineTotal: product.price * qty };
+      });
+      const itemCount = entries.reduce((sum, e) => sum + e.qty, 0);
+      const subtotal = entries.reduce((sum, e) => sum + e.lineTotal, 0);
+      const isPickup = document.getElementById("deliveryOption").value === "Store Pickup";
+      const delivery = subtotal === 0 || isPickup || subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+      return { entries, itemCount, subtotal, delivery, total: subtotal + delivery, isPickup };
+    }
+
+    function renderCartList(container, entries) {
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-gray-400">
+            <i class="fa-solid fa-basket-shopping text-3xl mb-2 opacity-60"></i>
+            <p class="text-sm font-medium">Your cart is empty.</p>
+            <p class="text-xs mt-1">Add items from the catalog above.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = entries.map(e => `
+        <div class="flex items-center gap-3 bg-cream/70 p-3 rounded-xl border border-emerald-900/10">
+          <img src="${e.img}" alt="${e.name}" class="w-14 h-14 rounded-lg object-cover shrink-0 bg-gray-100" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-semibold text-gray-900 text-sm truncate">${e.name}</h4>
+            <p class="text-xs text-gray-500">${e.unit} • ${formatPKR(e.price)}</p>
+            <div class="flex items-center gap-2 mt-1.5">
+              <button type="button" onclick="changeQty(${e.id}, -1)" class="w-6 h-6 rounded-md bg-white border border-gray-300 text-gray-700 hover:bg-gray-100 flex items-center justify-center text-xs cursor-pointer">-</button>
+              <span class="text-xs font-bold w-5 text-center">${e.qty}</span>
+              <button type="button" onclick="changeQty(${e.id}, 1)" class="w-6 h-6 rounded-md bg-white border border-gray-300 text-gray-700 hover:bg-gray-100 flex items-center justify-center text-xs cursor-pointer">+</button>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="font-bold text-brand-900 text-sm">${formatPKR(e.lineTotal)}</p>
+            <button type="button" onclick="removeItem(${e.id})" class="text-xs text-red-500 hover:text-red-700 mt-2 cursor-pointer" title="Remove item">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateCartUI() {
+      const { entries, itemCount, subtotal, delivery, total, isPickup } = calculateTotals();
+
+      // Badge
+      document.getElementById("cartCountBadge").textContent = itemCount;
+      document.getElementById("summaryItemCount").textContent = `${itemCount} ${itemCount === 1 ? "item" : "items"}`;
+
+      // Lists
+      renderCartList(document.getElementById("drawerCartItems"), entries);
+      renderCartList(document.getElementById("orderSummaryItems"), entries);
+
+      // Totals
+      document.getElementById("drawerSubtotal").textContent = formatPKR(subtotal);
+      document.getElementById("drawerDelivery").textContent = delivery === 0 ? "FREE" : formatPKR(delivery);
+      document.getElementById("drawerTotal").textContent = formatPKR(total);
+
+      document.getElementById("summarySubtotal").textContent = formatPKR(subtotal);
+      document.getElementById("summaryDelivery").textContent = delivery === 0 ? "FREE" : formatPKR(delivery);
+      document.getElementById("summaryTotal").textContent = formatPKR(total);
+
+      // Free Delivery Hint
+      const hint = document.getElementById("freeDeliveryHint");
+      if (subtotal > 0 && subtotal < FREE_DELIVERY_THRESHOLD && !isPickup) {
+        hint.classList.remove("hidden");
+        hint.innerHTML = `Add <strong>${formatPKR(FREE_DELIVERY_THRESHOLD - subtotal)}</strong> more to unlock <strong>FREE home delivery</strong>!`;
+      } else {
+        hint.classList.add("hidden");
+      }
+    }
+
+    // Drawer Controls
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartBackdrop = document.getElementById("cartDrawerBackdrop");
+    function openCart() {
+      cartDrawer.classList.remove("translate-x-full");
+      cartBackdrop.classList.remove("hidden");
+    }
+    function closeCart() {
+      cartDrawer.classList.add("translate-x-full");
+      cartBackdrop.classList.add("hidden");
+    }
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    cartBackdrop.addEventListener("click", closeCart);
+    document.getElementById("proceedCheckoutBtn").addEventListener("click", closeCart);
+
+    // Mobile Menu
+    const mobileMenu = document.getElementById("mobileMenu");
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    document.querySelectorAll(".mobile-nav-link").forEach(link => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // Search & Delivery Option Listeners
+    document.getElementById("productSearch").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+    document.getElementById("deliveryOption").addEventListener("change", updateCartUI);
+
+    // Order Form Submission
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const { entries, subtotal, delivery, total } = calculateTotals();
+
+      if (entries.length === 0) {
+        showToast("Please add at least one item to your cart first!");
+        document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const option = document.getElementById("deliveryOption").value;
+      const payment = document.getElementById("paymentMethod").value;
+      const address = document.getElementById("custAddress").value.trim();
+      const notes = document.getElementById("orderNotes").value.trim();
+      const orderId = "GGS-" + Math.floor(100000 + Math.random() * 900000);
+
+      // Build Receipt HTML
+      const itemsHtml = entries.map(i => `
+        <div class="flex justify-between text-xs py-1 border-b border-gray-100">
+          <span>${i.qty}x ${i.name} (${i.unit})</span>
+          <span class="font-semibold">${formatPKR(i.lineTotal)}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("receiptContent").innerHTML = `
+        <div class="bg-cream rounded-xl p-3 border border-emerald-900/10 flex justify-between items-center">
+          <span class="text-xs font-semibold text-gray-600">Order ID</span>
+          <span class="font-extrabold text-brand-900">${orderId}</span>
+        </div>
+        <div class="space-y-1 text-xs">
+          <p><strong>Customer:</strong> ${name}</p>
+          <p><strong>Phone:</strong> ${phone}</p>
+          <p><strong>Method:</strong> ${option}</p>
+          <p><strong>Payment:</strong> ${payment}</p>
+          <p><strong>Address:</strong> ${address}</p>
+          ${notes ? `<p><strong>Notes:</strong> ${notes}</p>` : ""}
+        </div>
+        <div class="pt-2">
+          <p class="text-xs font-bold uppercase text-gray-500 mb-1.5">Order Items</p>
+          ${itemsHtml}
+        </div>
+        <div class="space-y-1 pt-2 text-xs">
+          <div class="flex justify-between"><span>Subtotal</span><span>${formatPKR(subtotal)}</span></div>
+          <div class="flex justify-between"><span>Delivery Fee</span><span>${delivery === 0 ? "FREE" : formatPKR(delivery)}</span></div>
+          <div class="flex justify-between text-base font-extrabold text-brand-900 pt-1 border-t border-gray-200">
+            <span>Grand Total</span><span>${formatPKR(total)}</span>
+          </div>
+        </div>
+      `;
+
+      // Build WhatsApp Message
+      const waItems = entries.map(i => `• ${i.qty}x ${i.name} (${i.unit}) = ${formatPKR(i.lineTotal)}`).join("\n");
+      const waText =
+`*New Order - Gillani General Store*
+Order ID: ${orderId}
+Name: ${name}
+Phone: ${phone}
+Option: ${option}
+Payment: ${payment}
+Address: ${address}
+${notes ? `Notes: ${notes}\n` : ""}
+*Items:*
+${waItems}
+
+Subtotal: ${formatPKR(subtotal)}
+Delivery: ${delivery === 0 ? "FREE" : formatPKR(delivery)}
+*Grand Total: ${formatPKR(total)}*`;
+
+      document.getElementById("sendWhatsAppOrderBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+
+      const modal = document.getElementById("receiptModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    });
+
+    // Close Receipt Modal
+    document.getElementById("closeReceiptBtn").addEventListener("click", () => {
+      const modal = document.getElementById("receiptModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    // Init
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+    renderCategories();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
