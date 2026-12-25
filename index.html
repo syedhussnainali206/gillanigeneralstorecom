@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gillani General Store | Sultanpur, Havelian, Abbottabad</title>
+  <meta name="description" content="Gillani General Store on Zain ul Abidin Road, Sultanpur, Havelian, Abbottabad. Daily essentials, groceries, in-store pickup, and home delivery." />
+  <link rel="canonical" href="https://gillanigeneralstore.com/" />
+  <meta property="og:title" content="Gillani General Store | Sultanpur, Havelian, Abbottabad" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gillanigeneralstore.com/" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Playfair Display -->
@@ -92,7 +97,7 @@
           </div>
           <div>
             <h1 class="font-display font-bold text-lg sm:text-xl text-brand-900 leading-tight">Gillani General Store</h1>
-            <p class="text-[11px] uppercase tracking-wider text-emerald-700 font-semibold">Sultanpur • Havelian</p>
+            <p class="max-[359px]:hidden text-[10px] sm:text-[11px] uppercase tracking-normal sm:tracking-wider text-emerald-700 font-semibold">gillanigeneralstore.com</p>
           </div>
         </a>
 
@@ -103,7 +108,7 @@
           <a href="#order" class="hover:text-brand-700 transition">Order Now</a>
           <a href="#payments" class="hover:text-brand-700 transition">Payments</a>
           <a href="#gallery" class="hover:text-brand-700 transition">Gallery</a>
-          <a href="#contact" class="hover:text-brand-700 transition">Contact & Map</a>
+          <a href="#contact" class="hover:text-brand-700 transition">Contact &amp; Map</a>
         </nav>
 
         <!-- Actions: Cart + Mobile Menu -->
@@ -129,7 +134,7 @@
         <a href="#order" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-800">Order Placement</a>
         <a href="#payments" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-800">Payment Methods</a>
         <a href="#gallery" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-800">Store Gallery</a>
-        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-800">Location & Owners</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-800">Location &amp; Owners</a>
       </div>
     </div>
   </header>
@@ -534,6 +539,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="text-center md:text-left">
         <h4 class="font-display font-bold text-xl text-white">Gillani General Store</h4>
+        <p class="text-xs text-emerald-200/90 mt-0.5"><a href="https://gillanigeneralstore.com/" class="hover:text-gold-400 transition">gillanigeneralstore.com</a></p>
         <p class="text-xs text-emerald-200/80 mt-1">Zain ul Abidin Road, Sultanpur, Havelian, Abbottabad, Pakistan</p>
       </div>
       <div class="flex flex-wrap justify-center gap-5 text-sm">
@@ -541,7 +547,7 @@
         <a href="tel:03118857802" class="hover:text-gold-400 transition"><i class="fa-solid fa-phone mr-1.5"></i>0311-8857802</a>
         <a href="https://maps.google.com/maps?udm&fvr=1&pvq=Cg0vZy8xMXRiMV90dzR2IhsKFWdpbGxhbmkgZ2VuZXJhbCBzdG9yZRACGAOJAdMqedQ5tsya&lqi=ChVnaWxsYW5pIGdlbmVyYWwgc3RvcmVImtnzn6i5gIAIWiMQABABEAIYABgBGAIiFWdpbGxhbmkgZ2VuZXJhbCBzdG9yZZIBDWdlbmVyYWxfc3RvcmU&vet=10CAAQoqAOahcKEwiYmbr21euYAxUAAAAAHQAAAAAQCA..i&cs=1&um=1&ie=UTF-8&fb=1&gl=pk&sa=X&ftid=0x38de35225836fd2f:0x9accb639d4792ad3" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition"><i class="fa-solid fa-map-pin mr-1.5"></i>Google Maps</a>
       </div>
-      <p class="text-xs text-emerald-200/70">&copy; <span id="yearNow"></span> Gillani General Store. All rights reserved.</p>
+      <p class="text-xs text-emerald-200/70">&copy; <span id="yearNow"></span> gillanigeneralstore.com. All rights reserved.</p>
     </div>
   </footer>
 
@@ -615,6 +621,9 @@
 
   <!-- Application Script -->
   <script>
+    const STORE_DOMAIN = "gillanigeneralstore.com";
+    const STORE_URL = `https://${STORE_DOMAIN}`;
+
     // Product Catalog Data (PKR)
     const PRODUCTS = [
       { id: 1, name: "Basmati Rice (Super Kernel)", unit: "1 kg", price: 360, category: "Staples & Grains", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80" },
@@ -888,6 +897,7 @@
           <span class="font-extrabold text-brand-900">${orderId}</span>
         </div>
         <div class="space-y-1 text-xs">
+          <p><strong>Website:</strong> ${STORE_DOMAIN}</p>
           <p><strong>Customer:</strong> ${name}</p>
           <p><strong>Phone:</strong> ${phone}</p>
           <p><strong>Method:</strong> ${option}</p>
@@ -911,7 +921,7 @@
       // Build WhatsApp Message
       const waItems = entries.map(i => `• ${i.qty}x ${i.name} (${i.unit}) = ${formatPKR(i.lineTotal)}`).join("\n");
       const waText =
-`*New Order - Gillani General Store*
+`*New Order - Gillani General Store (${STORE_DOMAIN})*
 Order ID: ${orderId}
 Name: ${name}
 Phone: ${phone}
